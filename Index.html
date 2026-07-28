@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="COMBINAR Aprende - Una guía para nombrar, entender y transitar la crisis de sentido. Desarrollo Humano. Marco Antonio Galvez Estrada.">
+    <meta property="og:title" content="COMBINAR Aprende - Cuando el aburrimiento ya no pasa">
+    <meta property="og:description" content="Una guía para reconectar con lo que te da sentido. No es autoayuda. Es conciencia estructural.">
+    <meta property="og:type" content="website">
+    <title>COMBINAR Aprende — Cuando el aburrimiento ya no pasa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #FDF6EC;
+            --bg-secondary: #F5E6D3;
+            --bg-tertiary: #FAEDCD;
+            --bg-card: rgba(253, 246, 236, 0.85);
+            --border-card: rgba(230, 126, 0, 0.2);
+            --text-primary: #2C1810;
+            --text-secondary: #6B4423;
+            --text-muted: #8B6F47;
+            --accent-primary: #E67E00;
+            --accent-secondary: #005A8C;
+            --accent-dark-blue: #003B5C;
+            --accent-orange-earth: #B85C00;
+            --accent-coral: #E8967A;
+            --accent-amber: #F4A261;
+            --zone-green: #4CAF50;
+            --zone-yellow: #E9C46A;
+            --zone-orange: #F4A261;
+            --zone-red: #E76F51;
+            --shadow-warm: 0 8px 32px rgba(230, 126, 0, 0.12);
+            --shadow-warm-hover: 0 12px 40px rgba(230, 126, 0, 0.2);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(253, 246, 236, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-card);
+            padding: 0.9rem 2rem;
+        }
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .logo-text span { color: var(--accent-primary); }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--accent-primary); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-orange-earth));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 16px rgba(230, 126, 0, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(230, 126, 0, 0.35);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--accent-primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: var(--accent-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 26px; height: 2.5px;
+            background: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 2rem 5rem;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 15% 30%, rgba(244, 162, 97, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(0, 90, 140, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(232, 150, 122, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: rgba(230, 126, 0, 0.1);
+            border: 1px solid rgba(230, 126, 0, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-orange-earth);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.75rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .hero h1 em {
+            color: var(--accent-primary);
+            font-style: italic;
+        }
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            height: 280px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-warm);
+        }
+
+        /* SECTIONS GENERAL */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* PHILOSOPHY */
+        .philosophy-section {
+            background: var(--bg-tertiary);
+            position: relative;
+            overflow: hidden;
+        }
+        .philosophy-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -10%;
+            width: 120%; height: 200%;
+            background: radial-gradient(circle at center, rgba(244, 162, 97, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .philosophy-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        .philosophy-authors {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .author-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+        }
+        .author-card h4 {
+            color: var(--accent-primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .author-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .philosophy-mantra {
+            font-weight: 700;
+            color: var(--accent-orange-earth);
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* STATS */
+        .stats-section { background: var(--bg-primary); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-amber));
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-warm-hover);
+            border-color: var(--accent-primary);
+        }
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .stats-source {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* STATIONS MAP */
+        .stations-section {
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+        .stations-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .station-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .station-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.08), rgba(0, 90, 140, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .station-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-warm-hover);
+            border-color: var(--accent-primary);
+        }
+        .station-card:hover::before { opacity: 1; }
+        .station-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: rgba(230, 126, 0, 0.15);
+            position: absolute;
+            top: 1rem; right: 1.5rem;
+            line-height: 1;
+        }
+        .station-icon {
+            width: 56px; height: 56px;
+            margin-bottom: 1.25rem;
+            position: relative;
+            z-index: 1;
+        }
+        .station-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+        .station-question {
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .station-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        .stations-cta {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* MODULE SECTIONS */
+        .module-section {
+            background: var(--bg-primary);
+            position: relative;
+        }
+        .module-section:nth-child(even) {
+            background: var(--bg-tertiary);
+        }
+        .module-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .module-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .module-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+        .module-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .module-header .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-orange-earth);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .module-header .intro {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        .module-content { margin-bottom: 3rem; }
+        .module-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(230, 126, 0, 0.2);
+        }
+        .module-content h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-secondary);
+            margin: 1.5rem 0 0.75rem;
+        }
+        .module-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .module-content ul, .module-content ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+        }
+        .module-content li {
+            margin-bottom: 0.6rem;
+            line-height: 1.7;
+        }
+        .module-content strong { color: var(--text-primary); }
+
+        .pause-box {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.12), rgba(232, 150, 122, 0.08));
+            border-left: 4px solid var(--accent-amber);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .pause-box-title {
+            font-weight: 700;
+            color: var(--accent-orange-earth);
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .pause-box p {
+            color: var(--text-primary);
+            font-style: italic;
+            margin: 0;
+        }
+
+        .action-box {
+            background: linear-gradient(135deg, rgba(0, 90, 140, 0.08), rgba(0, 59, 92, 0.05));
+            border: 2px solid var(--accent-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+        }
+        .action-box-title {
+            font-weight: 700;
+            color: var(--accent-secondary);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .action-box p {
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .signal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+        .signal-card:hover {
+            box-shadow: var(--shadow-warm);
+            border-color: var(--accent-primary);
+        }
+        .signal-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        .signal-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+        .signal-card p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .signal-card .signal-meaning {
+            color: var(--accent-secondary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-card);
+        }
+
+        /* QUIZ */
+        .quiz-section {
+            background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+        }
+        .quiz-instructions {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .quiz-instructions h3 {
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .quiz-instructions p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .scale-legend {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .scale-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .scale-dot {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+        }
+        .zones-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .zone-preview {
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .zone-preview.green { background: rgba(76, 175, 80, 0.15); color: #2E7D32; }
+        .zone-preview.yellow { background: rgba(233, 196, 106, 0.25); color: #8B6914; }
+        .zone-preview.orange { background: rgba(244, 162, 97, 0.2); color: #B85C00; }
+        .zone-preview.red { background: rgba(231, 111, 81, 0.15); color: #C0392B; }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-warm);
+        }
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(230, 126, 0, 0.15);
+            border-radius: 4px;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+        }
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-amber));
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        .quiz-question-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .quiz-question {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-align: center;
+            line-height: 1.5;
+            color: var(--text-primary);
+            min-height: 70px;
+        }
+        .quiz-options {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .quiz-option {
+            width: 70px; height: 70px;
+            border: 3px solid var(--border-card);
+            border-radius: 16px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+        .quiz-option .opt-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+        .quiz-option:hover { transform: scale(1.08); }
+        .quiz-option[data-value="1"] { border-color: var(--zone-green); }
+        .quiz-option[data-value="1"]:hover, .quiz-option[data-value="1"].selected { background: var(--zone-green); color: white; }
+        .quiz-option[data-value="2"] { border-color: #8BC34A; }
+        .quiz-option[data-value="2"]:hover, .quiz-option[data-value="2"].selected { background: #8BC34A; color: white; }
+        .quiz-option[data-value="3"] { border-color: var(--zone-yellow); }
+        .quiz-option[data-value="3"]:hover, .quiz-option[data-value="3"].selected { background: var(--zone-yellow); color: var(--text-primary); }
+        .quiz-option[data-value="4"] { border-color: var(--zone-orange); }
+        .quiz-option[data-value="4"]:hover, .quiz-option[data-value="4"].selected { background: var(--zone-orange); color: white; }
+        .quiz-option[data-value="5"] { border-color: var(--zone-red); }
+        .quiz-option[data-value="5"]:hover, .quiz-option[data-value="5"].selected { background: var(--zone-red); color: white; }
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .quiz-result {
+            text-align: center;
+            display: none;
+        }
+        .quiz-result.active { display: block; }
+        .result-zone {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .result-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .result-message {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* MODEL */
+        .model-section { background: var(--bg-primary); }
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            border-radius: 20px 20px 0 0;
+        }
+        .model-card.aprende::before { background: linear-gradient(90deg, var(--accent-secondary), #0077B6); }
+        .model-card.crece::before { background: linear-gradient(90deg, var(--accent-amber), var(--accent-primary)); }
+        .model-card.transforma::before { background: linear-gradient(90deg, var(--accent-primary), var(--accent-orange-earth)); }
+        .model-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-warm-hover);
+        }
+        .model-icon {
+            width: 80px; height: 80px;
+            margin: 0 auto 1.5rem;
+        }
+        .model-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .model-card .model-subtitle {
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .model-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .model-card .micro-action {
+            background: rgba(230, 126, 0, 0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        /* RITUAL */
+        .ritual-section { background: var(--bg-tertiary); }
+        .ritual-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .ritual-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .ritual-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 3px;
+        }
+        .ritual-step {
+            position: relative;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        .ritual-step::before {
+            content: '';
+            position: absolute;
+            left: -1.85rem; top: 1.5rem;
+            width: 14px; height: 14px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            border: 3px solid var(--bg-tertiary);
+        }
+        .ritual-step-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+        .ritual-step h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .ritual-step p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* VALUES */
+        .values-section { background: var(--bg-primary); }
+        .values-container { max-width: 750px; margin: 0 auto; }
+        .values-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .value-chip {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.15), rgba(232, 150, 122, 0.1));
+            border: 1px solid rgba(244, 162, 97, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        .value-chip:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.25), rgba(232, 150, 122, 0.2));
+        }
+
+        /* SHARE KIT */
+        .share-section { background: var(--bg-secondary); }
+        .share-container { max-width: 850px; margin: 0 auto; }
+        .share-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .share-card {
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+        .share-card.dont {
+            background: rgba(231, 111, 81, 0.08);
+            border: 1px solid rgba(231, 111, 81, 0.25);
+        }
+        .share-card.do {
+            background: rgba(76, 175, 80, 0.08);
+            border: 1px solid rgba(76, 175, 80, 0.25);
+        }
+        .share-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .share-card.dont h4 { color: var(--zone-red); }
+        .share-card.do h4 { color: var(--zone-green); }
+        .share-card ul { list-style: none; margin: 0; padding: 0; }
+        .share-card li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .share-card.dont li::before { content: '✗ '; color: var(--zone-red); font-weight: 700; }
+        .share-card.do li::before { content: '✓ '; color: var(--zone-green); font-weight: 700; }
+
+        .listening-rules {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .listening-rules h4 {
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+        }
+        .listening-rules ol {
+            margin-left: 1.5rem;
+            color: var(--text-secondary);
+        }
+        .listening-rules li {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -30%; right: -10%;
+            width: 60%; height: 160%;
+            background: radial-gradient(circle at center, rgba(244, 162, 97, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-warm);
+            text-align: center;
+        }
+        .contact-avatar {
+            width: 100px; height: 100px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-amber));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .contact-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .contact-title {
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        .contact-form {
+            text-align: left;
+            margin-top: 2rem;
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid var(--border-card);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(230, 126, 0, 0.15);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+            width: 100%;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-direct {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-card);
+        }
+        .whatsapp-direct p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+        .whatsapp-direct a {
+            color: #128C7E;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--accent-dark-blue);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .footer .logo-text { color: white; }
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover { color: var(--accent-amber); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent-amber);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: rgba(253, 246, 236, 0.98);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--border-card);
+                gap: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
+            .navbar .btn-primary { display: none; }
+            section { padding: 4rem 1.25rem; }
+            .hero { padding: 7rem 1.25rem 3rem; }
+            .quiz-container { padding: 2rem 1.25rem; }
+            .quiz-question { font-size: 1.15rem; }
+            .quiz-option { width: 58px; height: 58px; font-size: 1.25rem; }
+            .share-grid { grid-template-columns: 1fr; }
+            .contact-card { padding: 2rem 1.5rem; }
+            .author-card { min-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-ctas { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+            .scale-legend { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-container">
+        <a href="#inicio" class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="26" r="9" stroke="#005A8C" stroke-width="3"/>
+                <path d="M22 22 C26 14, 30 14, 34 18 C32 22, 28 24, 24 26" stroke="#E67E00" stroke-width="3" stroke-linecap="round"/>
+                <path d="M26 18 L30 14 L34 18" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M30 14 L30 8" stroke="#005A8C" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="logo-text">COMBINAR <span>Aprende</span></span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#estaciones">La Guía</a></li>
+            <li><a href="#espejo">El Espejo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="#contacto" class="btn-primary">Conversemos</a>
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <div class="hero-badge">GUÍA DE DESARROLLO HUMANO · EDICIÓN MÉXICO</div>
+        <h1>Cuando el aburrimiento <em>ya no pasa</em></h1>
+        <p>Una guía para nombrar, entender y transitar la crisis de sentido. No es que no quieras hacer algo. Es que las estructuras no te dejan ser quien podrías ser.</p>
+        <div class="hero-ctas">
+            <a href="#estaciones" class="btn-primary">Comenzar el viaje</a>
+            <a href="#datos" class="btn-secondary">Ver los datos de México</a>
+        </div>
+        <div class="hero-illustration">
+            <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                <defs>
+                    <radialGradient id="glow1" cx="30%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#F4A261" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#F4A261" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="glow2" cx="70%" cy="60%" r="40%">
+                        <stop offset="0%" stop-color="#005A8C" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#005A8C" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="warmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FAEDCD"/>
+                        <stop offset="50%" stop-color="#F5E6D3"/>
+                        <stop offset="100%" stop-color="#FDF6EC"/>
+                    </linearGradient>
+                </defs>
+                <rect width="500" height="280" fill="url(#warmGrad)"/>
+                <circle cx="150" cy="140" r="120" fill="url(#glow1)"/>
+                <circle cx="380" cy="170" r="100" fill="url(#glow2)"/>
+                <!-- Sol/figura central -->
+                <circle cx="250" cy="140" r="35" fill="#E67E00" opacity="0.85"/>
+                <circle cx="250" cy="140" r="50" fill="#E67E00" opacity="0.2"/>
+                <circle cx="250" cy="140" r="70" fill="#E67E00" opacity="0.08"/>
+                <!-- Líneas de luz -->
+                <g stroke="#E67E00" stroke-width="1.5" opacity="0.4">
+                    <line x1="250" y1="70" x2="250" y2="50"/>
+                    <line x1="290" y1="85" x2="305" y2="70"/>
+                    <line x1="310" y1="120" x2="330" y2="115"/>
+                    <line x1="310" y1="160" x2="330" y2="165"/>
+                    <line x1="290" y1="195" x2="305" y2="210"/>
+                    <line x1="210" y1="85" x2="195" y2="70"/>
+                    <line x1="190" y1="120" x2="170" y2="115"/>
+                    <line x1="190" y1="160" x2="170" y2="165"/>
+                    <line x1="210" y1="195" x2="195" y2="210"/>
+                </g>
+                <!-- Silueta contemplativa -->
+                <path d="M230 200 Q230 175 250 175 Q270 175 270 200 L270 240 L230 240 Z" fill="#003B5C" opacity="0.7"/>
+                <circle cx="250" cy="165" r="12" fill="#003B5C" opacity="0.7"/>
+                <!-- Partículas -->
+                <circle cx="100" cy="80" r="3" fill="#E67E00" opacity="0.4"/>
+                <circle cx="400" cy="100" r="2" fill="#005A8C" opacity="0.4"/>
+                <circle cx="80" cy="200" r="2.5" fill="#E8967A" opacity="0.5"/>
+                <circle cx="420" cy="220" r="3" fill="#F4A261" opacity="0.4"/>
+                <circle cx="150" cy="50" r="2" fill="#005A8C" opacity="0.3"/>
+                <circle cx="350" cy="60" r="2.5" fill="#E67E00" opacity="0.3"/>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy-section">
+    <div class="container">
+        <div class="philosophy-content reveal">
+            <div class="section-label">FILOSOFÍA BASE</div>
+            <p class="philosophy-quote">"No es que la gente no quiera hacer algo o ser alguien. Es que las estructuras no les permiten ser quienes podrían ser."</p>
+            <div class="philosophy-authors">
+                <div class="author-card">
+                    <h4>Martin Heidegger</h4>
+                    <p><em>"Es ist einem langweilig"</em> — el aburrimiento sin objeto. Una <em>Grundstimmung</em>: un temple anímico fundamental que nos informa sobre la totalidad de nuestra situación. Como la fiebre: no es la enfermedad, es la señal.</p>
+                </div>
+                <div class="author-card">
+                    <h4>Byung-Chul Han</h4>
+                    <p>La <em>"sociedad del rendimiento"</em>: no nos explota un amo externo; nos explotamos a nosotros mismos con la ilusión de la libertad. El trabajador neoliberal se auto-optimiza. No descansa; se "recarga".</p>
+                </div>
+            </div>
+            <p class="philosophy-mantra">No es autoayuda. Es conciencia estructural.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="datos">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">LOS DATOS</div>
+            <h2>México, país de agotados</h2>
+            <p>No es que seamos flojos. Es que estamos hiperocupados y existencialmente vacíos.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="70">0</div>
+                <div class="stat-label">% de empleados sin compromiso laboral</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="67">0</div>
+                <div class="stat-label">% experimenta burnout</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="28">0</div>
+                <div class="stat-label">% tomó licencia por salud mental este año</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="1000">0</div>
+                <div class="stat-label">hrs más que Alemania o Dinamarca al año</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="95">0</div>
+                <div class="stat-label">% querría programas de salud mental</div>
+            </div>
+        </div>
+        <div class="stats-source reveal">
+            Fuente: Mind Health Report 2026 (AXA/Ipsos) · Gallup · Buk Work in Progress 2025 · INEGI
+        </div>
+    </div>
+</section>
+
+<!-- STATIONS MAP -->
+<section class="stations-section" id="estaciones">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">EL RECORRIDO</div>
+            <h2>Las 5 Estaciones</h2>
+            <p>Un camino para reconectar con lo que te da sentido. Toca cada estación para explorar su módulo completo.</p>
+        </div>
+        <div class="stations-map">
+            <a href="#modulo1" class="station-card reveal">
+                <div class="station-number">01</div>
+                <svg class="station-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="28" cy="28" r="20" stroke="#005A8C" stroke-width="2.5"/>
+                    <circle cx="28" cy="28" r="10" stroke="#E67E00" stroke-width="2.5"/>
+                    <circle cx="28" cy="28" r="4" fill="#E67E00"/>
+                </svg>
+                <h3>NOMBRAR</h3>
+                <div class="station-question">¿Qué me está pasando?</div>
+                <p>El aburrimiento profundo no es flojera. Es una señal de que algo en tu estructura de vida dejó de alinearse con quien eres.</p>
+            </a>
+            <a href="#modulo2" class="station-card reveal">
+                <div class="station-number">02</div>
+                <svg class="station-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="18" cy="20" r="6" stroke="#005A8C" stroke-width="2.5"/>
+                    <circle cx="38" cy="20" r="6" stroke="#005A8C" stroke-width="2.5"/>
+                    <circle cx="28" cy="38" r="6" stroke="#E67E00" stroke-width="2.5"/>
+                    <line x1="18" y1="20" x2="38" y2="20" stroke="#005A8C" stroke-width="2"/>
+                    <line x1="18" y1="20" x2="28" y2="38" stroke="#E67E00" stroke-width="2"/>
+                    <line x1="38" y1="20" x2="28" y2="38" stroke="#E67E00" stroke-width="2"/>
+                </svg>
+                <h3>CONTEXTUALIZAR</h3>
+                <div class="station-question">¿Soy el único?</div>
+                <p>En México trabajamos hasta 1,000 horas más al año. Y aun así, 7 de cada 10 no se sienten comprometidos. No estás solo.</p>
+            </a>
+            <a href="#modulo3" class="station-card reveal">
+                <div class="station-number">03</div>
+                <svg class="station-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="20" width="16" height="24" rx="2" stroke="#005A8C" stroke-width="2.5"/>
+                    <rect x="30" y="20" width="16" height="24" rx="2" stroke="#E67E00" stroke-width="2.5"/>
+                    <line x1="28" y1="14" x2="28" y2="48" stroke="#2C1810" stroke-width="2"/>
+                </svg>
+                <h3>EVALUAR</h3>
+                <div class="station-question">¿Qué tan grave está?</div>
+                <p>Seis señales de alerta. Un cuestionario. Una brújula para saber si estás en zona verde, amarilla, naranja o roja.</p>
+            </a>
+            <a href="#modulo4" class="station-card reveal">
+                <div class="station-number">04</div>
+                <svg class="station-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 44 L14 30 L19 35" stroke="#005A8C" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M28 44 L28 20 L33 25" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M42 44 L42 10 L47 15" stroke="#B85C00" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <h3>ACTUAR</h3>
+                <div class="station-question">¿Qué puedo hacer?</div>
+                <p>Aprende → Crece → Transforma. Un modelo de tres movimientos para reconectar con lo que te da sentido.</p>
+            </a>
+            <a href="#modulo5" class="station-card reveal">
+                <div class="station-number">05</div>
+                <svg class="station-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 28 Q20 18 28 28" stroke="#005A8C" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M46 28 Q36 18 28 28" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="28" cy="28" r="4" fill="#E67E00"/>
+                </svg>
+                <h3>COMPARTIR</h3>
+                <div class="station-question">¿Cómo ayudo a alguien más?</div>
+                <p>Tu vacío es más común de lo que crees. Romper el silencio es el primer acto de transformación social.</p>
+            </a>
+        </div>
+        <div class="stations-cta reveal">
+            <p style="color: var(--text-secondary); margin-bottom: 1rem; font-style: italic;">Lee un módulo, déjalo reposar un día, vuelve. Este tema no se apura. Se acompaña.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 1: NOMBRAR -->
+<section class="module-section" id="modulo1">
+    <div class="module-container">
+        <div class="module-header reveal">
+            <div class="module-number">MÓDULO 01</div>
+            <h2>Nombrar lo innombrable</h2>
+            <div class="subtitle">¿Qué es el aburrimiento cuando ya no tiene objeto?</div>
+        </div>
+        <div class="module-content reveal">
+            <h3>El domingo por la tarde</h3>
+            <p>Imagina esto: es domingo. No tienes compromisos. Has dormido lo suficiente. Tienes comida en el refrigerador, datos en el celular, series por ver, libros por leer. Y sin embargo, sientes que el tiempo se estira como un elástico sin tensión. No es tristeza. No es ansiedad. Es algo más difuso. Un peso que no duele, pero agota.</p>
+            <p>Friedrich Nietzsche describió algo similar como el <strong>"peligro más grande del hombre moderno"</strong>: no la violencia, ni la pobreza, sino la nausea interior, el desprecio por una vida que se vive sin altura.</p>
+            <p>Martin Heidegger le dio nombre preciso: <em>"Es ist einem langweilig"</em> — "a uno se le hace aburrido". No "me aburre esta película". Es el <strong>aburrimiento sin objeto</strong>. El aburrimiento en el que la existencia misma se presenta vacía.</p>
+            <h4>Las tres formas de Heidegger</h4>
+            <ul>
+                <li><strong>Aburrimiento POR algo:</strong> La fila del banco, el tráfico. El tiempo se hace lento porque queremos estar en otra parte.</li>
+                <li><strong>Aburrimiento EN algo:</strong> La reunión interminable. Estamos atrapados en una situación que no nos llena.</li>
+                <li><strong>Aburrimiento profundo:</strong> El domingo por la tarde, la noche sin sueño. No hay objeto específico. La existencia misma se siente vacía de posibilidades.</li>
+            </ul>
+            <p>Heidegger no lo veía como un defecto. Lo veía como una <em>Grundstimmung</em> —un "temple anímico fundamental" que nos informa sobre la totalidad de nuestra situación. <strong>Como la fiebre: no es la enfermedad, es la señal.</strong></p>
+
+            <div class="pause-box">
+                <div class="pause-box-title">Pausa de reflexión</div>
+                <p>¿Cuándo fue la última vez que sentiste ese "domingo por la tarde" sin que hubiera un domingo ni una tarde? ¿Fue en medio de una jornada laboral? ¿En una reunión con amigos? ¿Despertando?</p>
+            </div>
+
+            <h3>La paradoja de la era hiperconectada</h3>
+            <p>Construimos una maquinaria cultural precisamente para evitar llegar al tercer nivel de aburrimiento: notificaciones infinitas, entretenimiento bajo demanda, trabajo que nos persigue al baño, a la cama, al fin de semana. Y sin embargo, nunca antes el tiempo nos resultó tan vacío.</p>
+            <p>Byung-Chul Han llama a nuestra época la <strong>"sociedad del rendimiento"</strong>. No nos explota un amo externo; nos explotamos a nosotros mismos con la ilusión de la libertad. El trabajador neoliberal no recibe órdenes; se auto-optimiza. No descansa; se "recarga". No se aburre; se "entretiene".</p>
+
+            <div class="pause-box">
+                <div class="pause-box-title">Pausa de reflexión</div>
+                <p>¿Cuántas veces hoy revisaste el celular sin necesidad? ¿Cuántas de esas veces fue para "matar" un hueco de 30 segundos?</p>
+            </div>
+
+            <h3>¿Aburrimiento o depresión? Una línea necesaria</h3>
+            <p><strong>Aburrimiento existencial:</strong> Sientes que nada tiene sentido, pero puedes sentir otras cosas. Está vinculado a tu contexto. Mejora cuando cambias algo en tu estructura de vida. Es una señal.</p>
+            <p><strong>Depresión clínica:</strong> La anhedonia es global y persistente. Puede existir independientemente del contexto. Requiere intervención terapéutica. Es una enfermedad.</p>
+            <p>Esta guía no reemplaza la atención psicológica o psiquiátrica. Pero si lo que sientes es ese "domingo por la tarde" extendido a toda la semana, si sientes que trabajas mucho pero nada te llena, si sientes que "deberías estar agradecido" pero no lo estás... entonces esta guía es para ti.</p>
+
+            <h3>El aburrimiento como puerta (no como pared)</h3>
+            <p>Heidegger decía algo incómodo: el aburrimiento profundo es una apertura. Cuando no hay pasatiempo que funcione, quedamos expuestos a nosotros mismos. Y en esa exposición, si la resistimos, puede surgir la pregunta más honesta que jamás nos haremos:</p>
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent-primary); text-align: center; font-style: italic; margin: 2rem 0;">"¿Qué quiero hacer con el tiempo que me queda?"</p>
+
+            <div class="action-box">
+                <div class="action-box-title"> Acción concreta de este módulo</div>
+                <p>Toma tu celular. Abre la app de notas. Escribe una sola frase: <strong>"Si nadie me pidiera nada y no necesitara dinero, mañana me levantaría para..."</strong> No pienses mucho. Escribe lo primero que venga. Guarda la nota. La retomaremos en el Módulo 4.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 2: CONTEXTUALIZAR -->
+<section class="module-section" id="modulo2">
+    <div class="module-container">
+        <div class="module-header reveal">
+            <div class="module-number">MÓDULO 02</div>
+            <h2>México, país de agotados</h2>
+            <div class="subtitle">¿Soy el único?</div>
+        </div>
+        <div class="module-content reveal">
+            <h3>La paradoja del mexicano ocupado</h3>
+            <p>En México, el aburrimiento profundo no se manifiesta como flojera. Se manifiesta como <strong>agotamiento</strong>. Somos un país que trabaja entre 500 y 1,000 horas más al año que países como Alemania o Dinamarca. Eso equivale a entre 10 y 20 semanas laborales adicionales. Casi medio año de trabajo extra, acumulado en doce meses.</p>
+            <p>Y sin embargo, el 70% de los empleados mexicanos no se siente comprometido con su trabajo. El 67% experimenta agotamiento laboral. El 21% no se siente bien en su lugar de trabajo.</p>
+            <p>¿Cómo es posible trabajar más y sentir menos? Heidegger hablaba de la hiperocupación como una forma de huir del aburrimiento profundo. En México, esa huida está institucionalizada. "Echándole ganas" no es un consejo; es una orden moral.</p>
+
+            <div class="pause-box">
+                <div class="pause-box-title">Pausa de reflexión</div>
+                <p>¿Cuántas veces has escuchado (o dicho) "no puedo quejarme, al menos tengo trabajo"? ¿Cuántas veces esa frase sirvió para callar un malestar real?</p>
+            </div>
+
+            <h3>Los números que duelen</h3>
+            <p>Según el Mind Health Report 2026 de AXA e Ipsos, México ocupa el tercer lugar mundial en estrés laboral, solo por debajo de Turquía e Italia. El 62% de los trabajadores mexicanos experimenta estrés de moderado a severo.</p>
+            <ul>
+                <li><strong>67%</strong> de la fuerza laboral afirma sentir algún tipo de agotamiento laboral (burnout).</li>
+                <li><strong>70%</strong> de los empleados no se siente comprometido con su trabajo.</li>
+                <li><strong>27%</strong> afirma no lograr desplegar correctamente sus capacidades.</li>
+                <li><strong>28%</strong> de los empleados mexicanos tomó licencia por salud mental en el último año.</li>
+            </ul>
+            <p>No estamos hablando de "flojera". Estamos hablando de <strong>cuerpos que se niegan a seguir</strong>.</p>
+
+            <h3>La generación que lo siente primero</h3>
+            <p>Según el reporte Work in Progress de Buk (2025):</p>
+            <ul>
+                <li><strong>17%</strong> de la Generación Z experimenta burnout frecuente.</li>
+                <li><strong>14%</strong> de los Millennials experimenta burnout frecuente.</li>
+            </ul>
+            <p>No es que sean "más sensibles". Es que el mundo que heredaron les exige más y les devuelve menos sentido. Crecieron con una promesa que no se cumplió: estudia, esfuérzate, consigue un trabajo, y serás feliz.</p>
+
+            <h3>La brecha más triste</h3>
+            <p>El <strong>95%</strong> de los trabajadores mexicanos dice que participaría en programas de salud mental si los tuviera disponibles. Pero solo el <strong>41%</strong> tiene acceso a ellos. Esa brecha —54 puntos porcentuales— no es una falla técnica. Es una falla estructural.</p>
+            <p>Solo el 17% de los trabajadores mexicanos se siente cómodo hablando de salud mental con sus líderes. La mitad de nosotros sabe que deberíamos poder hablarlo, pero no nos sentimos seguros de hacerlo.</p>
+
+            <h3>No es solo existencial; es económico</h3>
+            <p>El 75% de los trabajadores mexicanos sufre fatiga por estrés laboral. Factores como bajos salarios y la necesidad de mantener múltiples empleos son determinantes. No puedes pedirle propósito a alguien que no puede pagar la renta.</p>
+            <p>Por eso el modelo COMBINAR no dice "medita y todo se arregla". Dice <strong>Aprende → Crece → Transforma</strong>. Transformar incluye transformar las estructuras, no solo la actitud.</p>
+
+            <div class="action-box">
+                <div class="action-box-title">✎ Acción concreta de este módulo</div>
+                <p>Toma la misma nota del Módulo 1. Añade debajo de tu frase una segunda línea: <strong>"Lo que más me agota de mi semana tipo es..."</strong> No escribas "todo". Sé específico. Un momento, una tarea, una interacción. La especificidad es el primer paso para la acción.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 3: EVALUAR -->
+<section class="module-section" id="modulo3">
+    <div class="module-container">
+        <div class="module-header reveal">
+            <div class="module-number">MÓDULO 03</div>
+            <h2>Las 6 señales de alerta</h2>
+            <div class="subtitle">¿Qué tan grave está?</div>
+        </div>
+        <div class="module-content reveal">
+            <h3>El espejo</h3>
+            <p>En los dos módulos anteriores nombramos el fenómeno y lo contextualizamos. Ahora vamos a hacer algo más incómodo: <strong>vamos a mirarnos</strong>. No con juicio. Con honestidad.</p>
+            <p>Diseñamos seis señales basadas en la literatura clínica, fenomenológica y en los datos que ya revisamos. No es un test médico. No te dará un diagnóstico. Es un mapa de honestidad para que sepas en qué zona estás.</p>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 01</div>
+                <h4>El despertar pesado</h4>
+                <p>Te despiertas y el primer pensamiento no es "qué haré hoy", sino "cuánto falta para que termine". No es tristeza. Es peso. El día se siente como una cuesta que ya subiste mil veces y no recuerdas por qué.</p>
+                <div class="signal-meaning">→ Habla de: Agotamiento existencial. El cuerpo se niega a empezar porque la estructura del día no promete nada que valga la pena.</div>
+            </div>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 02</div>
+                <h4>La anhedonia funcional</h4>
+                <p>Puedes reír en una reunión. Puedes disfrutar un platillo. Puedes sonreír en una foto. Pero cuando termina, sientes que no quedó nada. El placer fue superficial, como comer con anestesia en la lengua.</p>
+                <div class="signal-meaning">→ Habla de: Incapacidad para sentir placer duradero. No es que nada te guste; es que nada te llena.</div>
+            </div>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 03</div>
+                <h4>La hiperocupación vacía</h4>
+                <p>Tu calendario está lleno. Respondes mensajes a medianoche. Tienes mil tareas. Pero al final del día, si alguien te pregunta "¿qué hiciste hoy?", no sabes qué responder. Hiciste mucho, pero nada que importe.</p>
+                <div class="signal-meaning">→ Habla de: Confusión entre ocupación y realización. Estás lleno de hacer, vacío de ser.</div>
+            </div>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 04</div>
+                <h4>El domingo por la tarde extendido</h4>
+                <p>No es solo el domingo. Es el martes a las 11 de la mañana. Es el jueves en una cena con amigos. Es el sábado en una playa. El vacío no tiene horario. Aparece cuando menos lo esperas, en los momentos que deberían ser buenos.</p>
+                <div class="signal-meaning">→ Habla de: Aburrimiento existencial profundo. La existencia misma se presenta vacía de posibilidades.</div>
+            </div>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 05</div>
+                <h4>La desconexión emocional con lo propio</h4>
+                <p>Sabes qué te gustaba antes. Sabes qué te emocionaba. Pero ahora es como mirar fotos de otra persona. "Yo solía tocar guitarra", "yo solía escribir", "yo solía soñar con...". El verbo "solía" duele más que el olvido.</p>
+                <div class="signal-meaning">→ Habla de: Pérdida de continuidad narrativa. Tu historia vital se fisuró en algún punto y no logras reconectar los pedazos.</div>
+            </div>
+
+            <div class="signal-card">
+                <div class="signal-number">SEÑAL 06</div>
+                <h4>La culpa del que "debería estar bien"</h4>
+                <p>Tienes trabajo. Tienes familia. Tienes salud. Tienes un techo. Y sin embargo, sientes que algo no cuadra. Y luego viene la culpa: "no tengo derecho a sentirme así, otros tienen menos". Esa culpa te calla. Y al callarte, el vacío crece.</p>
+                <div class="signal-meaning">→ Habla de: Imposibilidad de legitimar el propio malestar. La comparación social te roba el derecho a nombrar tu dolor.</div>
+            </div>
+
+            <div class="pause-box">
+                <div class="pause-box-title">Pausa de reflexión</div>
+                <p>Lo más probable es que no reconozcas una sola señal. Reconozcas tres, cuatro, cinco. Y que se entrelacen como una red. Eso es normal. Todas apuntan a lo mismo: algo en tu estructura de vida dejó de alinearse con quien eres.</p>
+            </div>
+
+            <div class="action-box">
+                <div class="action-box-title">✎ Acción concreta de este módulo</div>
+                <p>Guarda tu puntaje del cuestionario de abajo. Escribe en tu nota: <strong>"Mi zona es: _____ (verde/amarilla/naranja/roja). La señal que más me duele es la número _____ porque..."</strong> Completa la frase. Esa es tu brújula para el Módulo 4.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CUESTIONARIO DEL ESPEJO -->
+<section class="quiz-section" id="espejo">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-label">EL CUESTIONARIO</div>
+            <h2>El Espejo</h2>
+            <p>10 preguntas para conocer tu zona de sentido. Responde con la primera intuición. No pienses demasiado.</p>
+        </div>
+
+        <div class="quiz-instructions reveal">
+            <h3>Cómo responder</h3>
+            <p>Para cada pregunta, elige un valor del 1 al 5 según la frecuencia con la que te identificas:</p>
+            <div class="scale-legend">
+                <div class="scale-item"><span class="scale-dot" style="background: var(--zone-green);"></span> 1 = Casi nunca</div>
+                <div class="scale-item"><span class="scale-dot" style="background: #8BC34A;"></span> 2 = Raramente</div>
+                <div class="scale-item"><span class="scale-dot" style="background: var(--zone-yellow);"></span> 3 = A veces</div>
+                <div class="scale-item"><span class="scale-dot" style="background: var(--zone-orange);"></span> 4 = Frecuentemente</div>
+                <div class="scale-item"><span class="scale-dot" style="background: var(--zone-red);"></span> 5 = Casi siempre</div>
+            </div>
+            <p style="font-size: 0.95rem; margin-top: 1rem;"><strong>¿Qué significan las zonas?</strong> Al final verás en qué zona te encuentras. Cada zona tiene una recomendación específica. No hay zonas "malas": son coordenadas de honestidad.</p>
+            <div class="zones-preview">
+                <div class="zone-preview green">🟢 VERDE · 10-20 pts<br><small>Molestias puntuales</small></div>
+                <div class="zone-preview yellow"> AMARILLA · 21-35 pts<br><small>Fisuras visibles</small></div>
+                <div class="zone-preview orange">🟠 NARANJA · 36-45 pts<br><small>Crisis significativa</small></div>
+                <div class="zone-preview red">🔴 ROJA · 46-50 pts<br><small>Vacío profundo</small></div>
+            </div>
+        </div>
+
+        <div class="quiz-container reveal">
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+
+            <div id="quizContent">
+                <div class="quiz-question-counter" id="questionCounter">Pregunta 1 de 10</div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-nav">
+                    <button class="btn-secondary" id="prevBtn" style="display: none;">← Anterior</button>
+                    <button class="btn-primary" id="nextBtn" style="display: none;">Siguiente →</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div class="result-zone" id="resultZone"></div>
+                <div class="result-score" id="resultScore"></div>
+                <div class="result-message" id="resultMessage"></div>
+                <div class="result-actions">
+                    <a href="#contacto" class="btn-primary">Conversemos sobre esto</a>
+                    <a href="#modulo4" class="btn-secondary">Ir al Módulo 4: Actuar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 4: ACTUAR -->
+<section class="module-section" id="modulo4">
+    <div class="module-container">
+        <div class="module-header reveal">
+            <div class="module-number">MÓDULO 04</div>
+            <h2>No estás roto, estás desconectado</h2>
+            <div class="subtitle">¿Qué puedo hacer?</div>
+        </div>
+        <div class="module-content reveal">
+            <h3>La verdad incómoda</h3>
+            <p>Si llegaste hasta aquí, ya nombraste el vacío. Ya viste que no estás solo. Ya te miraste. Ahora viene la pregunta que más cuesta: <strong>"¿Y qué hago?"</strong></p>
+            <p>No te voy a dar una lista de 50 hábitos. No te voy a decir que medites, que hagas ejercicio, que leas más. Esas cosas pueden ayudar, pero no atacan la raíz.</p>
+            <p>La raíz es más simple y más difícil: <strong>estás desconectado de algo que te da sentido</strong>. Y reconectar no es un evento. Es una práctica.</p>
+
+            <h3>El modelo COMBINAR: Aprende → Crece → Transforma</h3>
+            <p>Todo lo que hacemos en COMBINAR Aprende se sostiene en tres movimientos. Piensa en ellos como las tres patas de una mesa. Si falta una, se cae.</p>
+        </div>
+
+        <div class="model-grid reveal">
+            <div class="model-card aprende">
+                <svg class="model-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="22" width="40" height="46" rx="4" stroke="#005A8C" stroke-width="3"/>
+                    <line x1="30" y1="34" x2="50" y2="34" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="30" y1="44" x2="50" y2="44" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="30" y1="54" x2="45" y2="54" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="40" cy="14" r="6" fill="#F4A261"/>
+                </svg>
+                <h3>APRENDE</h3>
+                <div class="model-subtitle">Recuperar la curiosidad</div>
+                <p>El aburrimiento profundo mata la curiosidad. Aprender no es volver a la escuela. Es permitirte no saber. Es leer algo que no te sirve para nada práctico, solo porque te mueve.</p>
+                <div class="micro-action">💡 <strong>Micro-acción:</strong> Esta semana, dedica 20 minutos a aprender algo sin utilidad laboral. El nombre de las aves de tu ciudad, la historia de un barrio, una receta de tu abuela.</div>
+            </div>
+
+            <div class="model-card crece">
+                <svg class="model-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="40" y1="70" x2="40" y2="35" stroke="#005A8C" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="40" cy="28" r="14" stroke="#E67E00" stroke-width="3"/>
+                    <path d="M40 35 Q28 25 24 30" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M40 35 Q52 25 56 30" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M40 42 Q32 36 30 40" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M40 42 Q48 36 50 40" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>CRECE</h3>
+                <div class="model-subtitle">Desplegar lo que ya eres</div>
+                <p>El 27% de los trabajadores mexicanos dice no poder desplegar sus capacidades. Hay algo en ti que está dormido. Crecer no es volverte otra persona. Es encontrar un espacio donde esa parte de ti pueda estirarse.</p>
+                <div class="micro-action">💡 <strong>Micro-acción:</strong> Identifica una capacidad tuya que no usas (escuchar, enseñar, dibujar, organizar). Esta semana, úsala 15 minutos en un contexto nuevo.</div>
+            </div>
+
+            <div class="model-card transforma">
+                <svg class="model-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 60 L40 22 L60 60" stroke="#005A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M30 42 L50 42" stroke="#E67E00" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="40" cy="22" r="6" fill="#E67E00"/>
+                    <path d="M40 16 L40 10" stroke="#B85C00" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M36 12 L40 8 L44 12" stroke="#B85C00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>TRANSFORMA</h3>
+                <div class="model-subtitle">Cambiar algo fuera de ti</div>
+                <p>El 70% de los empleados mexicanos no se siente comprometido con su trabajo porque el trabajo no está comprometido con ellos. Transformar no significa renunciar mañana. Significa hacer una sola acción que altere una estructura.</p>
+                <div class="micro-action">💡 <strong>Micro-acción:</strong> Esta semana, haz una sola acción real: una conversación difícil, un "no", una propuesta, buscar información sobre otro camino.</div>
+            </div>
+        </div>
+
+        <div class="module-content reveal" style="margin-top: 4rem;">
+            <h3>El ritual semanal: 30 minutos que cambian la estructura</h3>
+            <p>Te propongo un ritual simple. No diario —eso es imposible para muchos— sino <strong>semanal</strong>. Elige un día y una hora fijos. Apaga notificaciones. Toma papel y pluma (sí, físicos; el acto de escribir a mano conecta diferente).</p>
+        </div>
+
+        <div class="ritual-container reveal">
+            <div class="ritual-timeline">
+                <div class="ritual-step">
+                    <div class="ritual-step-time">Minuto 0 – 5</div>
+                    <h4>Check-in</h4>
+                    <p>¿Cómo estoy? No "bien" o "mal". Sé específico: "agotado porque...", "vacío desde...", "esperanzado por..."</p>
+                </div>
+                <div class="ritual-step">
+                    <div class="ritual-step-time">Minuto 5 – 15</div>
+                    <h4>¿Qué aprendí?</h4>
+                    <p>Algo nuevo que descubrí esta semana. No tiene que ser grande. Puede ser "aprendí que no me gusta cuando...", "aprendí que sí puedo..."</p>
+                </div>
+                <div class="ritual-step">
+                    <div class="ritual-step-time">Minuto 15 – 25</div>
+                    <h4>¿En qué crecí?</h4>
+                    <p>¿Dónde usé una capacidad mía esta semana? ¿Dónde me sentí vivo, aunque sea un segundo?</p>
+                </div>
+                <div class="ritual-step">
+                    <div class="ritual-step-time">Minuto 25 – 30</div>
+                    <h4>¿Qué transformé?</h4>
+                    <p>¿Qué cambié afuera de mí? ¿Qué conversación tuve? ¿Qué límite puse? ¿Qué propuse? Si no tienes respuesta, escríbelo: "Esta semana no transformé nada." Eso ya es información. Eso ya es honestidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="module-content reveal" style="margin-top: 3rem;">
+            <h3>La reconexión con valores: el ancla invisible</h3>
+            <p>Cuando tu trabajo, tus relaciones y tu día a día no alinean con tus valores, sientes vacío aunque "todo esté bien". No es que seas difícil. Es que tu estructura de sentido necesita coherencia.</p>
+            <p><strong>Ejercicio:</strong> Escribe 5 valores que te muevan. No los que admiras en otros. Los que te mueven a ti. Luego, para cada uno, pregunta: ¿mi trabajo actual honra este valor? ¿mis relaciones? ¿mi uso del tiempo? Si la respuesta es "no" en más de tres, ya sabes dónde está la fisura.</p>
+        </div>
+
+        <div class="values-container reveal">
+            <div class="values-list">
+                <div class="value-chip">Justicia</div>
+                <div class="value-chip">Creatividad</div>
+                <div class="value-chip">Cuidado</div>
+                <div class="value-chip">Libertad</div>
+                <div class="value-chip">Excelencia</div>
+                <div class="value-chip">Comunidad</div>
+                <div class="value-chip">Verdad</div>
+                <div class="value-chip">Autonomía</div>
+            </div>
+        </div>
+
+        <div class="module-content reveal" style="margin-top: 2rem;">
+            <h3>Cuando la estructura no da más: la decisión de salir</h3>
+            <p>Hay momentos en los que Aprender, Crecer y Transformar no son suficientes porque la estructura es demasiado rígida. Un jefe tóxico, un salario de hambre, una cultura laboral que te destruye.</p>
+            <p>En esos casos, esta guía no te dice "aguanta y sonríe". Te dice: <strong>salir también es transformar</strong>. Pero salir sin rumbo no es liberación; es fuga. Por eso, antes de saltar:</p>
+            <ol>
+                <li><strong>Nombra qué te falta.</strong> No "todo". Sé específico: autonomía, reconocimiento, descanso, creatividad, justa remuneración.</li>
+                <li><strong>Busca qué estructura podría dártelo.</strong> No tiene que ser el trabajo perfecto. Tiene que ser uno donde esa necesidad específica sea posible.</li>
+                <li><strong>Construye un puente.</strong> Ahorra lo que puedas. Investiga. Habla con gente que esté donde quieres estar. No saltes al vacío; construye un puente.</li>
+            </ol>
+
+            <div class="action-box">
+                <div class="action-box-title">✎ Acción concreta de este módulo</div>
+                <p>Elige UNA sola acción para esta semana: (1) el ritual semanal, (2) 20 min de curiosidad, (3) 15 min usando una capacidad dormida, (4) una acción real que cambie algo fuera de ti, o (5) el ejercicio de valores. Escríbela en tu nota con día y hora. Cúmplela.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MÓDULO 5: COMPARTIR -->
+<section class="module-section" id="modulo5">
+    <div class="share-container">
+        <div class="module-header reveal">
+            <div class="module-number">MÓDULO 05</div>
+            <h2>Kit para compartir</h2>
+            <div class="subtitle">¿Cómo ayudo a alguien más?</div>
+        </div>
+        <div class="module-content reveal">
+            <h3>El silencio cómplice</h3>
+            <p>Tu vacío es más común de lo que crees, y la persona a tu lado también lo siente. Pero nadie habla. Porque hablar de esto suena a queja. Suena a flojera. Suena a que no le echas ganas.</p>
+            <p><strong>El primer acto de transformación social es romper ese silencio.</strong> No con sermones. Con presencia.</p>
+
+            <h3>Cómo hablar de esto sin sermonear</h3>
+            <div class="share-grid">
+                <div class="share-card dont">
+                    <h4>NO digas:</h4>
+                    <ul>
+                        <li>"Tienes que encontrar tu pasión."</li>
+                        <li>"Deberías meditar/leer/viajar."</li>
+                        <li>"Yo también me sentí así y lo superé haciendo X."</li>
+                        <li>"Al menos tienes trabajo/salud/familia."</li>
+                    </ul>
+                </div>
+                <div class="share-card do">
+                    <h4>SÍ di:</h4>
+                    <ul>
+                        <li>"He notado que últimamente pareces cansado. ¿Cómo te sientes de verdad?"</li>
+                        <li>"Yo también he sentido que el tiempo se me va y no sé para qué. ¿A ti te pasa?"</li>
+                        <li>"No necesito que me cuentes si no quieres. Solo quiero que sepas que estoy aquí."</li>
+                        <li>"Eso que sientes tiene nombre. No estás solo."</li>
+                    </ul>
+                </div>
+            </div>
+            <p>La diferencia es sutil pero profunda: <strong>el sermón impone una solución. La presencia ofrece compañía.</strong></p>
+
+            <h3>Cómo escuchar sin resolver</h3>
+            <div class="listening-rules">
+                <h4>Reglas para escuchar</h4>
+                <ol>
+                    <li><strong>No interrumpas con tu historia.</strong> "A mí me pasó algo parecido" cierra el espacio del otro.</li>
+                    <li><strong>No diagnostiques.</strong> "Suena a depresión" solo asusta, a menos que seas profesional de la salud.</li>
+                    <li><strong>No prometas lo que no puedes cumplir.</strong> "Todo va a estar bien" suena a mentira cuando el pozo es profundo.</li>
+                    <li><strong>Haz preguntas abiertas.</strong> "¿Qué crees que necesitas?" "¿Qué te haría sentir un poco más vivo?"</li>
+                    <li><strong>Ofrece presencia, no prescripción.</strong> "Estoy aquí. Cuando quieras hablar, hablamos. Cuando quieras callar, callamos juntos."</li>
+                </ol>
+            </div>
+
+            <h3>Cómo compartir esta guía</h3>
+            <p>No envíes esta guía con un mensaje tipo "léela, te va a ayudar". Eso suena a que detectaste un defecto en el otro. Mejores formas:</p>
+            <ul>
+                <li><strong>El enfoque común:</strong> "Estoy leyendo esto y me hizo pensar en nosotros. ¿Te late que lo veamos juntos?"</li>
+                <li><strong>El enfoque directo:</strong> "Sé que últimamente no te sientes bien. Encontré algo que nombra lo que sientes. No es una solución, pero quizá te haga sentir menos solo."</li>
+                <li><strong>El enfoque grupal:</strong> En una reunión: "¿Han sentido que trabajan mucho pero no saben para qué?" Deja que la pregunta flote. Alguien morderá.</li>
+            </ul>
+
+            <h3>Cuándo y cómo derivar a ayuda profesional</h3>
+            <p>Busca ayuda profesional si la persona: habla de querer morirse, no come ni duerme desde hace semanas, no puede levantarse de la cama, tiene alucinaciones, o ha intentado autolesionarse.</p>
+            <p><strong>Cómo sugerirlo sin herir:</strong> No digas "Necesitas un psicólogo". Di: <em>"Creo que hay profesionales que pueden acompañarte mejor de lo que yo puedo. No es porque estés mal. Es porque mereces el mejor acompañamiento."</em></p>
+
+            <h3>Construir micro-comunidades</h3>
+            <p>La soledad mata el sentido. La conexión lo revive. No necesitas crear un movimiento masivo. Puedes crear un <strong>círculo de propósito</strong>: 3 o 4 personas que se reúnan una vez al mes a responder tres preguntas:</p>
+            <ol>
+                <li>¿Qué aprendí este mes?</li>
+                <li>¿En qué crecí?</li>
+                <li>¿Qué transformé?</li>
+            </ol>
+            <p>No es terapia. No es networking. Es un espacio donde la pregunta existencial es bienvenida.</p>
+
+            <div class="action-box">
+                <div class="action-box-title">✎ Acción concreta de este módulo</div>
+                <p>Piensa en una persona de tu círculo cercano que podría estar en la misma zona que tú. No la diagnostiques. Solo envíale un mensaje hoy: <strong>"He estado pensando en algo que leí: que muchos de nosotros trabajamos mucho pero no sabemos para qué. ¿A ti te ha pasado últimamente?"</strong> No esperes respuesta inmediata. Plantaste una semilla.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-section" id="contacto">
+    <div class="contact-container">
+        <div class="section-header reveal">
+            <div class="section-label">CONECTEMOS</div>
+            <h2>Hablemos de lo que te pasa</h2>
+            <p>Si esta guía resonó contigo, si quieres profundizar, o si simplemente necesitas conversar con alguien que entienda este camino, estoy aquí.</p>
+        </div>
+
+        <div class="contact-card reveal">
+            <div class="contact-avatar">M</div>
+            <div class="contact-name">Marco Antonio Galvez Estrada</div>
+            <div class="contact-title">Consultor en Desarrollo Humano</div>
+            <div class="contact-subtitle">Creador de Historias Extraordinarias · COMBINAR Aprende</div>
+
+            <form class="contact-form" id="contactForm" onsubmit="return handleContact(event)">
+                <div class="form-group">
+                    <label for="nombre">¿Cómo te llamas o cómo te gusta que te digan?</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Tu número de WhatsApp</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="55 1234 5678">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">¿Qué necesitas? Cuéntame brevemente</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Puedes contarme qué te trajo aquí, qué estás sintiendo, o simplemente saludar..."></textarea>
+                </div>
+                <button type="submit" class="whatsapp-btn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                    Enviar por WhatsApp
+                </button>
+            </form>
+
+            <div class="whatsapp-direct">
+                <p>O escríbeme directamente:</p>
+                <a href="https://wa.me/5215522685235" target="_blank" rel="noopener">
+                    📱 55 2268 5235
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-top">
+            <a href="#inicio" class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="14" cy="26" r="9" stroke="#F4A261" stroke-width="3"/>
+                    <path d="M22 22 C26 14, 30 14, 34 18 C32 22, 28 24, 24 26" stroke="#E67E00" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M26 18 L30 14 L34 18" stroke="#E67E00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M30 14 L30 8" stroke="#F4A261" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">COMBINAR <span>Aprende</span></span>
+            </a>
+            <ul class="footer-links">
+                <li><a href="#estaciones">La Guía</a></li>
+                <li><a href="#espejo">El Espejo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 COMBINAR Aprende — Desarrollo Humano. Edición México.</p>
+            <p>Marco Antonio Galvez Estrada · Consultor en Desarrollo Humano</p>
+            <p class="footer-quote">"¿Qué quiero hacer con el tiempo que me queda?"</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Animated numbers
+    const statNumbers = document.querySelectorAll('.stat-number');
+    const animateNumber = (element) => {
+        const target = parseInt(element.getAttribute('data-target'));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        const updateNumber = () => {
+            current += step;
+            if (current < target) {
+                element.textContent = Math.floor(current);
+                requestAnimationFrame(updateNumber);
+            } else {
+                element.textContent = target;
+            }
+        };
+        updateNumber();
+    };
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateNumber(entry.target);
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    statNumbers.forEach(num => statsObserver.observe(num));
+
+    // Quiz
+    const questions = [
+        "Me despierto sintiendo que el día no tiene nada que me llame.",
+        "Hago cosas que antes me gustaban, pero ya no siento lo mismo.",
+        "Termino la jornada agotado, pero no sé qué hice de importante.",
+        "Siento vacío en momentos en los que debería estar contento.",
+        "He dejado de hacer algo que me definía y no he vuelto.",
+        "Me cuesta decirle a alguien que no me siento bien porque 'no tengo derecho a quejarme'.",
+        "Uso el celular, las redes o el entretenimiento para 'matar' huecos de tiempo.",
+        "Siento que mi trabajo no me permite ser quien podría ser.",
+        "He pensado en dejarlo todo, aunque no sé a qué irme.",
+        "La idea de seguir así por 10 años más me produce angustia real."
+    ];
+
+    let currentQuestion = 0;
+    let answers = new Array(10).fill(0);
+
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const progressBar = document.getElementById('progressBar');
+    const questionCounter = document.getElementById('questionCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const quizContent = document.getElementById('quizContent');
+    const quizResult = document.getElementById('quizResult');
+    const resultZone = document.getElementById('resultZone');
+    const resultScore = document.getElementById('resultScore');
+    const resultMessage = document.getElementById('resultMessage');
+
+    const labels = { 1: 'Casi nunca', 2: 'Raramente', 3: 'A veces', 4: 'Frec.', 5: 'Casi siempre' };
+
+    const renderQuestion = () => {
+        questionCounter.textContent = `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+        quizQuestion.textContent = questions[currentQuestion];
+        quizOptions.innerHTML = '';
+
+        for (let i = 1; i <= 5; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.setAttribute('data-value', i);
+            btn.setAttribute('aria-label', `${i} - ${labels[i]}`);
+            btn.innerHTML = `${i}<span class="opt-label">${labels[i]}</span>`;
+
+            if (answers[currentQuestion] === i) btn.classList.add('selected');
+
+            btn.addEventListener('click', () => {
+                answers[currentQuestion] = i;
+                document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+                btn.classList.add('selected');
+                nextBtn.style.display = 'inline-block';
+            });
+
+            quizOptions.appendChild(btn);
+        }
+
+        progressBar.style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+        prevBtn.style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+        if (answers[currentQuestion] === 0) nextBtn.style.display = 'none';
+    };
+
+    prevBtn.addEventListener('click', () => {
+        if (currentQuestion > 0) { currentQuestion--; renderQuestion(); }
+    });
+
+    nextBtn.addEventListener('click', () => {
+        if (answers[currentQuestion] === 0) {
+            alert('Por favor selecciona una respuesta');
+            return;
+        }
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    });
+
+    const showResult = () => {
+        const sum = answers.reduce((a, b) => a + b, 0);
+        let zone, message, color;
+
+        if (sum <= 20) {
+            zone = '🟢 ZONA VERDE';
+            message = 'Tienes malestares puntuales, pero tu estructura de sentido está relativamente sana. Mantén lo que funciona. Lee el Módulo 4 para fortalecer.';
+            color = 'var(--zone-green)';
+        } else if (sum <= 35) {
+            zone = '🟡 ZONA AMARILLA';
+            message = 'Hay fisuras. No es una crisis, pero tampoco es sostenible. Algo en tu estructura de vida está desconectado. Lee el Módulo 4 con atención e identifica qué señales puntuales resuenan más.';
+            color = '#8B6914';
+        } else if (sum <= 45) {
+            zone = '🟠 ZONA NARANJA';
+            message = 'La crisis de sentido es significativa. Estás funcionando, pero a costa de tu vitalidad. Lee el Módulo 4 como urgencia. Considera apoyo profesional. No estás solo en esto.';
+            color = 'var(--accent-orange-earth)';
+        } else {
+            zone = '🔴 ZONA ROJA';
+            message = 'El vacío es profundo y persistente. No estás roto, pero necesitas ayuda para salir del pozo. Busca apoyo psicológico o psiquiátrico. Esta guía te acompaña, pero no sustituye la atención clínica. Por favor, conversa con Marco Antonio.';
+            color = 'var(--zone-red)';
+        }
+
+        resultZone.textContent = zone;
+        resultZone.style.color = color;
+        resultScore.textContent = `Puntaje total: ${sum} de 50`;
+        resultMessage.textContent = message;
+
+        quizContent.style.display = 'none';
+        quizResult.classList.add('active');
+    };
+
+    renderQuestion();
+
+    // Contact form → WhatsApp
+    function handleContact(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre').value.trim();
+        const telefono = document.getElementById('telefono').value.trim();
+        const mensaje = document.getElementById('mensaje').value.trim();
+
+        if (!nombre || !telefono) {
+            alert('Por favor completa tu nombre y número de WhatsApp.');
+            return false;
+        }
+
+        let text = `Hola Marco, soy ${nombre}.`;
+        if (mensaje) text += ` ${mensaje}`;
+        text += ` Mi número es ${telefono}.`;
+
+        const encoded = encodeURIComponent(text);
+        window.open(`https://wa.me/5215522685235?text=${encoded}`, '_blank');
+        return false;
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
